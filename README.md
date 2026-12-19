@@ -3,7 +3,9 @@
 # BvhMesh: Face-First Mesh Generation on a Bounding Volume Hierarchy
 
 <p>
-  Si-Tong Wei, Ran Dan, Enyu Luo, Yinghao Xu,
+  <a href="https://wst2001.github.io/">Si-Tong Wei</a>, 
+  Ran Dan, Enyu Luo, 
+  <a href="https://justimyhxu.github.io/">Yinghao Xu</a>,
   <a href="https://baoquanchen.info/">Baoquan Chen</a>,
   <a href="https://wang-ps.github.io/">Peng-Shuai Wang</a><sup>*</sup>
 </p>
@@ -12,7 +14,7 @@
 
 <p>
   <a href="https://arxiv.org/abs/TODO"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv"></a>
-  <a href="https://octree-nn.github.io/bvhmesh/"><img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page"></a>
+  <a href="https://bvhmesh.pages.dev/"><img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page"></a>
   <a href="https://huggingface.co/wst2001/BvhMesh"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-yellow.svg" alt="Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
 </p>
@@ -27,7 +29,6 @@ Official implementation of **BvhMesh**, a face-first flow-based framework for ge
 - **Face-First Parallel Generation**: Directly predicts triangles in parallel via a hierarchical VAE and two-stage conditional flow matching, generating compact artist-style meshes in ~15 seconds per mesh even beyond 10,000 faces.
 - **OctBVH Representation**: Organizes triangles in an octree-aligned bounding volume hierarchy whose nested bounding boxes provide coarse-to-fine local coordinate frames, while octree alignment enables efficient sparse convolutions across the hierarchy.
 - **EdgeMatch Stitching**: Recovers mesh connectivity through learned one-to-one half-edge matching with explicit topology and orientability checks (rejecting collapsed triangles, duplicate faces, non-manifold edges, and non-orientable loops) followed by per-component normal unification, yielding zero non-manifold edges and 100% winding-consistent meshes.
-- **Broad Task Coverage**: Supports VAE mesh reconstruction, point-cloud-conditioned generation, and single-image-conditioned generation, achieving state-of-the-art geometric fidelity and clean topology on Toys4K.
 
 ---
 
