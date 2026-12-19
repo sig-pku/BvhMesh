@@ -1,0 +1,164 @@
+{
+    "models": {
+        "denoiser": {
+            "name": "ElasticSLatFlowModel",
+            "args": {
+                "resolution": 64,
+                "in_channels": 32,
+                "out_channels": 32,
+                "model_channels": 1536,
+                "cond_channels": 1024,
+                "num_blocks": 30,
+                "num_heads": 12,
+                "mlp_ratio": 5.3334,
+                "pe_mode": "rope",
+                "share_mod": true,
+                "initialization": "scaled",
+                "qk_rms_norm": true,
+                "qk_rms_norm_cross": true
+            }
+        }
+    },
+    "dataset": {
+        "name": "ImageConditionedSLatShape",
+        "args": {
+            "resolution": 1024,
+            "min_aesthetic_score": 4.5,
+            "max_tokens": 32768,
+            "filelist": "data/Objaverse/filelist/train.txt",
+            "octbvh_dec_path": "logs/octbvh_vae",
+            "octbvh_dec_ckpt": "best_model",
+            "normalization": {
+                "mean": [
+                    -0.9423989295295665,
+                    0.45699646905158353,
+                    -0.4996023710467204,
+                    0.051767709677836594,
+                    0.15320694169303797,
+                    0.13732464042641251,
+                    -1.163187762946538,
+                    -0.21700719559082376,
+                    0.21463738228353157,
+                    -0.885011175285746,
+                    0.9511226038449896,
+                    0.6667314610226371,
+                    0.22450687326126875,
+                    0.6478687992200532,
+                    -0.24032056313248065,
+                    0.7317617417092568,
+                    -0.08281730505543562,
+                    0.12890092840068434,
+                    -0.8349581605405324,
+                    0.5401708191385383,
+                    -0.6814101353365566,
+                    -0.020727911236789423,
+                    -0.04514697697670073,
+                    0.1019463032899693,
+                    -0.021799848796477783,
+                    0.231235902760192,
+                    -0.08283754007510169,
+                    1.1574364431401865,
+                    -0.36700762404080123,
+                    -0.04462895689435216,
+                    0.8382970314479816,
+                    -1.1050495760243138
+                ],
+                "std": [
+                    0.790334770029955,
+                    0.7833439086335582,
+                    0.8496227059725573,
+                    0.7206082700264677,
+                    0.8157979647627579,
+                    0.8269010065058434,
+                    0.7695349438120759,
+                    0.8067117934738544,
+                    0.81220591541224,
+                    0.8341634356839681,
+                    0.8215230690450955,
+                    0.7800922318838198,
+                    0.8368829346235533,
+                    0.8443557878142138,
+                    0.9636781887345901,
+                    0.7504846867467331,
+                    0.7474532927850341,
+                    0.7691170543581572,
+                    0.8818874228340065,
+                    0.865561408918446,
+                    0.7272389706053711,
+                    0.8614878720546494,
+                    0.7704954412398535,
+                    0.7605531416282888,
+                    0.7862749655000568,
+                    0.7806749504944335,
+                    0.7859424161743973,
+                    0.7538048184250224,
+                    0.8751494813805583,
+                    0.862419475202026,
+                    0.7538245603269449,
+                    0.8878272087617927
+                ]
+            },
+            "image_size": 1024
+        }
+    },
+    "trainer": {
+        "name": "ImageConditionedSparseFlowMatchingCFGTrainer",
+        "args": {
+            "max_steps": 1000000,
+            "batch_size_per_gpu": 8,
+            "batch_split": 2,
+            "optimizer": {
+                "name": "AdamW",
+                "args": {
+                    "lr": 0.0001,
+                    "weight_decay": 0.01,
+                    "betas": [
+                        0.9,
+                        0.95
+                    ],
+                    "eps": 1e-08
+                }
+            },
+            "ema_rate": [
+                0.9999
+            ],
+            "mix_precision_mode": "amp",
+            "mix_precision_dtype": "bfloat16",
+            "elastic": {
+                "name": "LinearMemoryController",
+                "args": {
+                    "target_ratio": 0.75,
+                    "max_mem_ratio_start": 0.25
+                }
+            },
+            "grad_clip": {
+                "name": "AdaptiveGradClipper",
+                "args": {
+                    "max_norm": 1,
+                    "clip_percentile": 95
+                }
+            },
+            "i_log": 50,
+            "i_sample": 1000,
+            "i_save": 10000,
+            "max_checkpoints": 3,
+            "p_uncond": 0.1,
+            "t_schedule": {
+                "name": "uniform",
+                "args": {}
+            },
+            "sigma_min": 1e-05,
+            "snapshot_batch_size": 1,
+            "snapshot_num_samples": 8,
+            "snapshot_dataset_num_samples": 8,
+            "snapshot_steps": 50,
+            "image_cond_model": {
+                "name": "DinoV3FeatureExtractor",
+                "args": {
+                    "model_name": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+                    "image_size": 1024
+                }
+            }
+        }
+    }
+}

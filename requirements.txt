@@ -1,0 +1,32 @@
+# Dependencies for BVHMesh (inference, training, data preparation, and evaluation).
+# Install PyTorch + torchvision with matching CUDA first (handled by setup.sh).
+ocnn
+thsolver
+yacs
+easydict
+einops
+numpy
+scipy
+networkx
+igraph
+trimesh
+plyfile
+open3d
+pillow
+imageio
+imageio-ffmpeg
+opencv-python-headless
+tqdm
+pandas
+matplotlib
+tensorboard
+lpips
+transformers
+timm
+open_clip_torch
+safetensors
+huggingface_hub[cli]
+objaverse
+rembg
+onnxruntime
+ninja

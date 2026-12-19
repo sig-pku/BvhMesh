@@ -1,0 +1,132 @@
+SOLVER:
+  gpu: 0,
+  run: train
+
+  logdir: logs/edgematch
+  max_epoch: 200
+  test_every_epoch: 1
+  log_per_iter: 50
+  ckpt_num: 10
+  expand_ckpt: False
+  port: 10003
+
+  # optimizer
+  type: adamw
+  weight_decay: 0.001
+  lr: 1e-4
+  clip_grad: 1.0
+  rand_seed: 0
+  use_amp: False
+  empty_cache: 50
+
+  # learning rate
+  lr_type: constant
+  warmup_epoch: 5
+  warmup_init: 0.01
+
+DATA:
+  train:
+    name: &name octedge_bvh
+    depth: &depth 9
+    full_depth: &full_depth 3
+    bvh_depth: &bvh_depth 3
+    bvh_mode: &bvh_mode local
+    num_workers: &num_workers 8
+    num_edge_samples: &num_edge_samples 100000
+    nempty: &nempty True
+    # noise_std: 0.007
+    noise_std_range: [0.004, 0.020]
+    mesh_rotation: &mesh_rotation [0.0, 0.0, 0.0]
+    mesh_normalization: &mesh_normalization unit_cube  # unit_sphere | unit_cube
+
+    negative_mode: &negative_mode knn          # window | knn | random
+    negative_size: &negative_size 20
+
+    location: &location data/Objaverse/%s/mesh_dumps/%s.pickle
+    filelist: &filelist data/Objaverse/filelist/train.txt
+    batch_size: 8
+    shuffle: True
+
+  test:
+    name: *name
+    depth: *depth
+    full_depth: *full_depth
+    bvh_depth: *bvh_depth
+    bvh_mode: *bvh_mode
+    num_workers: *num_workers
+    num_edge_samples: *num_edge_samples
+    nempty: *nempty
+    # noise_std: 0.007
+    noise_std_range: [0.004, 0.020]
+    mesh_rotation: *mesh_rotation
+    mesh_normalization: *mesh_normalization
+
+    negative_mode: *negative_mode
+    negative_size: *negative_size
+
+    location: *location
+    filelist: data/Objaverse/filelist/Toys4k.txt
+    batch_size: 1
+    shuffle: False
+
+MODEL:
+  name: octedge_bvh
+  find_unused_parameters: True
+  depth: *depth
+  full_depth: *full_depth
+  bvh_depth: *bvh_depth
+  nempty: *nempty
+
+  # face -> vertex embedding head
+  vert_hidden: 128
+  vert_channels: 64
+  # Tanh bound on the denoise offset, sized to cover the DATA noise_std sweep.
+  offset_scale: 0.05
+  VertexOctree:
+    channels: 96
+    hidden_channels: 128
+    stage_blocks: 2
+    groups: 32
+
+  OctFormer:
+    patch_size: 512
+    dilation: 8
+    num_heads: 8
+    drop_rate: 0.0
+    init_values: 0.01
+    pos_emb: AbsPosEmb
+    norm_layer: RMSNorm
+    activation: GELU
+    use_checkpoint: True
+    max_depth: *depth
+    use_tf_mask: False
+
+  UNet:
+    enc_channels: [96, 96, 192, 192, 384, 384, 768]
+    enc_resblk_nums: [2, 2, 2, 4, 4, 4, 8]
+    dec_channels: [768, 384, 384, 192, 192, 96, 96]
+    dec_resblk_nums: [8, 4, 4, 4, 2, 2, 2]
+    out_channels: 64
+    groups: 32
+
+  EDGE:
+    matching_method: knn        # 'window' or 'knn'
+    matching_size: 20
+    matching: robust            # greedy | robust
+    reconstruction: edge_match     # edge_match | merge_vertices
+    score_source: embedding    # distance | embedding
+    vertex_source: denoised    # noisy | denoised
+    matching_head: mlp   # spacetime | mlp
+    balanced_bce: False
+    # Cutoff on P(match) for score_source=embedding; score_threshold is the raw
+    # L2 distance cutoff still used by score_source=distance.
+    match_prob_threshold: 0.5
+    score_threshold: 0.1
+    global_rank: 3
+
+
+LOSS:
+  default: 1.0
+  weights:
+    edge_bce_loss: 1.0
+    denoise_offset_loss: 10.0
