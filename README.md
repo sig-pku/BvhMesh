@@ -91,7 +91,7 @@ huggingface-cli download wst2001/BvhMesh --local-dir checkpoints
 ```
 
 | Module | Description | Config | Checkpoint (`checkpoints/`) |
-|---|---|---|---|
+|---|------|---|---|
 | **SS VAE** | $64^3 \leftrightarrow 16^3 \times 8$ sparse structure VAE | `configs/trellis2/scvae/ss_vae_conv3d_16l8_fp16.json` | `ss_vae/ss_vae_{encoder,decoder}.pt` |
 | **OctBVH VAE** | Hierarchical OctBVH VAE (outputs triangle soup) | `configs/bvhvae.yaml` | `octbvh_vae/octbvh_vae.pth` |
 | **EdgeMatch** | Learned half-edge stitching (`OctEdgeBVH`) | `configs/octedge_bvh.yaml` | `edgematch/edgematch.pth` |
