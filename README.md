@@ -3,13 +3,22 @@
 # BvhMesh: Face-First Mesh Generation on a Bounding Volume Hierarchy
 
 <p>
-  <a href="https://wst2001.github.io/">Si-Tong Wei</a>, 
-  Ran Dan, Enyu Luo, 
-  <a href="https://justimyhxu.github.io/">Yinghao Xu</a>,
-  <a href="https://baoquanchen.info/">Baoquan Chen</a>,
-  <a href="https://wang-ps.github.io/">Peng-Shuai Wang</a><sup>*</sup>
+  <a href="https://wst2001.github.io/">Si-Tong Wei</a><sup>1*</sup>,
+  Ran Dan<sup>1</sup>,
+  Enyu Luo<sup>1</sup>,
+  <a href="https://justimyhxu.github.io/">Yinghao Xu</a><sup>2,3</sup>,
+  <a href="https://baoquanchen.info/">Baoquan Chen</a><sup>1</sup>,
+  <a href="https://wang-ps.github.io/">Peng-Shuai Wang</a><sup>1&dagger;</sup>
 </p>
-<p>Peking University</p>
+<p>
+  <sup>1</sup>Peking University &nbsp;&nbsp;
+  <sup>2</sup>Hong Kong University of Science and Technology &nbsp;&nbsp;
+  <sup>3</sup>Robbyant
+</p>
+<p>
+  <sup>*</sup>Work done during an internship at Robbyant. &nbsp;&nbsp;
+  <sup>&dagger;</sup>Corresponding author.
+</p>
 <p><strong>Accepted to ICLR 2027</strong></p>
 
 <p>
