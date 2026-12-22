@@ -22,7 +22,7 @@
 <p><strong>Accepted to ICLR 2027</strong></p>
 
 <p>
-  <a href="https://arxiv.org/abs/TODO"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://arxiv.org/abs/2612.33031"><img src="https://img.shields.io/badge/arXiv-2612.33031-b31b1b.svg" alt="arXiv"></a>
   <a href="https://bvhmesh.pages.dev/"><img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page"></a>
   <a href="https://huggingface.co/wst2001/BvhMesh"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-yellow.svg" alt="Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
