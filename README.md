@@ -369,9 +369,12 @@ This project is released under the **MIT License** (see `LICENSE`). Third-party 
 If you find BvhMesh useful in your research, please consider citing:
 ```bibtex
 @inproceedings{wei2027bvhmesh,
-  title     = {BvhMesh: Face-First Mesh Generation on a Bounding Volume Hierarchy},
-  author    = {Wei, Si-Tong and Dan, Ran and Luo, Enyu and Xu, Yinghao and Chen, Baoquan and Wang, Peng-Shuai},
-  booktitle = {International Conference on Learning Representations (ICLR)},
-  year      = {2027}
+  title         = {{BvhMesh}: Face-First Mesh Generation on a Bounding Volume Hierarchy},
+  author        = {Wei, Si-Tong and Dan, Ran and Luo, Enyu and Xu, Yinghao and Chen, Baoquan and Wang, Peng-Shuai},
+  booktitle     = {International Conference on Learning Representations (ICLR)},
+  year          = {2027},
+  eprint        = {2612.33031},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
 }
 ```
